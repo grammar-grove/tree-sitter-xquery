@@ -1,0 +1,264 @@
+==================
+Let with a single binding
+==================
+
+let $yield := 12
+return ()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (integer_literal))))
+        (return_clause
+          (rel_path_expr
+            (parenthesized_expr)))))))
+
+==================
+Let with two bindings
+==================
+
+let $dry := 500, $wet := hydrate($dry)
+return ()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (integer_literal)))
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (function_call
+                (identifier)
+                (arg_list
+                  (rel_path_expr
+                    (var_ref
+                      (identifier))))))))
+        (return_clause
+          (rel_path_expr
+            (parenthesized_expr)))))))
+
+==================
+Let with a type declaration
+==================
+
+let $price as xs:decimal := "free"
+return $price
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (type_declaration
+              (sequence_type
+                (atomic_or_union_type
+                  (identifier)
+                  (identifier))))
+            (rel_path_expr
+              (string_literal
+                (char_data)))))
+        (return_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))))))))
+
+==================
+For clause
+==================
+
+for $tray in $rack
+return $tray
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (for_clause
+          (for_binding
+            (identifier)
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (return_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))))))))
+
+==================
+Positional variable and where clause
+==================
+
+for $bun at $n in $buns
+where $n mod 12 = 0
+return $bun
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (for_clause
+          (for_binding
+            (identifier)
+            (variable
+              (identifier))
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (where_clause
+          (multiplicative_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (comparison_expr
+              (rel_path_expr
+                (integer_literal))
+              (rel_path_expr
+                (integer_literal)))))
+        (return_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))))))))
+
+==================
+Count clause after ordering
+==================
+
+for $jam in $jams
+order by $jam/sugar ascending
+count $place
+where $place <= 5
+return
+()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (for_clause
+          (for_binding
+            (identifier)
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (order_by_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))
+            (abbrev_forward_step
+              (name_test
+                (identifier))))
+          (order_direction))
+        (count_clause
+          (variable
+            (identifier)))
+        (where_clause
+          (comparison_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (rel_path_expr
+              (integer_literal))))
+        (return_clause
+          (rel_path_expr
+            (parenthesized_expr)))))))
+
+==================
+Group by with a collation
+==================
+
+let $k1 := $first
+let $k2 := $second
+group by $season, $plot collation "urn:collation:garden"
+return $season
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (group_by_clause
+          (grouping_spec
+            (variable
+              (identifier)))
+          (grouping_spec
+            (variable
+              (identifier))
+            (string_literal
+              (char_data))))
+        (return_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))))))))
+
+==================
+Order by descending
+==================
+
+for $bed in $beds
+order by $bed/area descending
+return $bed/crop
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (for_clause
+          (for_binding
+            (identifier)
+            (rel_path_expr
+              (var_ref
+                (identifier)))))
+        (order_by_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))
+            (abbrev_forward_step
+              (name_test
+                (identifier))))
+          (order_direction))
+        (return_clause
+          (rel_path_expr
+            (var_ref
+              (identifier))
+            (abbrev_forward_step
+              (name_test
+                (identifier)))))))))

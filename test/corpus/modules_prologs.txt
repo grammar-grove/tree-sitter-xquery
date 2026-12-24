@@ -1,0 +1,497 @@
+==================
+Version declaration with encoding
+==================
+
+xquery version "3.1" encoding "utf-8";
+()
+
+---
+
+(module
+  (version_declaration
+    (string_literal
+      (char_data))
+    (string_literal
+      (char_data)))
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Module declaration
+==================
+
+module namespace jam = "urn:pantry:jam";
+
+---
+
+(module
+  (library_module
+    (module_declaration
+      (identifier)
+      (string_literal
+        (char_data)))))
+
+==================
+Boundary space declaration
+==================
+
+declare boundary-space strip;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (boundary_space_declaration))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Default collation declaration
+==================
+
+declare default collation "urn:collation:garden";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (default_collation_declaration
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Base URI declaration
+==================
+
+declare base-uri "urn:pantry";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (base_uri_declaration
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Construction declaration
+==================
+
+declare construction preserve;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (construction_declaration))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Ordering mode declaration
+==================
+
+declare ordering ordered;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (ordering_mode_declaration))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Empty order declaration
+==================
+
+declare default order empty greatest;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (empty_order_declaration))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Copy namespaces declaration
+==================
+
+declare copy-namespaces no-preserve, inherit;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (copy_namespaces_declaration))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Decimal format declaration
+==================
+
+declare decimal-format local:shop
+  decimal-separator = "." grouping-separator = " ";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (decimal_format_declaration
+        (identifier)
+        (identifier)
+        (df_property_define
+          (string_literal
+            (char_data)))
+        (df_property_define
+          (string_literal
+            (char_data)))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Schema imports
+==================
+
+import schema namespace seed="urn:garden:seed"
+    at "seed.xsd";
+import schema default element namespace "" at "plot.xsd";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (schema_import
+        (schema_prefix
+          (identifier))
+        (string_literal
+          (char_data))
+        (string_literal
+          (char_data)))
+      (schema_import
+        (schema_prefix)
+        (string_literal)
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Module import
+==================
+
+import module namespace soil = "urn:garden:soil";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (module_import
+        (identifier)
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Namespace declaration before a direct element
+==================
+
+declare namespace shed = "urn:garden:shed";
+<shed:hook> Trowel </shed:hook>
+
+---
+
+(module
+  (main_module
+    (prolog
+      (namespace_declaration
+        (identifier)
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier)
+              (identifier))
+            (char_data)
+            (end_tag
+              (identifier)
+              (identifier))))))))
+
+==================
+Default element and function namespaces
+==================
+
+declare default element namespace "urn:garden:names";
+declare default function namespace "urn:garden:functions";
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (default_namespace_declaration
+        (string_literal
+          (char_data)))
+      (default_namespace_declaration
+        (string_literal
+          (char_data))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+External function with an annotation argument
+==================
+
+declare
+   %host:binding("garden.Soil.acidity")
+   function soil:acidity($bed, $depth)
+   external;
+   ()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (function_declaration
+        (annotation
+          (identifier)
+          (identifier)
+          (string_literal
+            (char_data)))
+        (identifier)
+        (identifier)
+        (param_list
+          (identifier)
+          (identifier))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Variable declaration
+==================
+
+declare variable $rows as xs:integer := 9;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (variable_declaration
+        (variable
+          (identifier))
+        (type_declaration
+          (sequence_type
+            (atomic_or_union_type
+              (identifier)
+              (identifier))))
+        (rel_path_expr
+          (integer_literal))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+External context item declaration
+==================
+
+declare context item as element(plot) external;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (context_item_declaration
+        (type_declaration
+          (sequence_type
+            (element_test
+              (element_test_params
+                (identifier)))))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Function with typed parameter and return type
+==================
+
+module namespace plot = "urn:garden:plot";
+declare
+function plot:harvest($beds as element(bed)*) as element(crop)* {
+};
+
+---
+
+(module
+  (library_module
+    (module_declaration
+      (identifier)
+      (string_literal
+        (char_data)))
+    (prolog
+      (function_declaration
+        (identifier)
+        (identifier)
+        (param_list
+          (identifier)
+          (type_declaration
+            (sequence_type
+              (element_test
+                (element_test_params
+                  (identifier)))
+              (occurrence_indicator))))
+        (type_declaration
+          (sequence_type
+            (element_test
+              (element_test_params
+                (identifier)))
+            (occurrence_indicator)))
+        (enclosed_expr)))))
+
+==================
+Function with two annotations
+==================
+
+module namespace web = 'urn:pantry:web';
+declare
+%http:route("jar/{$id}")
+%http:read
+function web:jar($id) {
+ <jar> { $id } </jar>
+};
+
+---
+
+(module
+  (library_module
+    (module_declaration
+      (identifier)
+      (string_literal
+        (char_data)))
+    (prolog
+      (function_declaration
+        (annotation
+          (identifier)
+          (identifier)
+          (string_literal
+            (char_data)))
+        (annotation
+          (identifier)
+          (identifier))
+        (identifier)
+        (identifier)
+        (param_list
+          (identifier))
+        (enclosed_expr
+          (rel_path_expr
+            (direct_constructor
+              (direct_element
+                (start_tag
+                  (identifier))
+                (char_data)
+                (enclosed_expr
+                  (rel_path_expr
+                    (var_ref
+                      (identifier))))
+                (char_data)
+                (end_tag
+                  (identifier))))))))))
+
+==================
+External function
+==================
+
+declare  function soil:drain( $bed, $rate ) external;
+()
+
+---
+
+(module
+  (main_module
+    (prolog
+      (function_declaration
+        (identifier)
+        (identifier)
+        (param_list
+          (identifier)
+          (identifier))))
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Option declaration
+==================
+
+module namespace plot = "urn:garden:plot";
+declare namespace out = 'urn:garden:serializer';
+declare option out:indent 'yes';
+
+---
+
+(module
+  (library_module
+    (module_declaration
+      (identifier)
+      (string_literal
+        (char_data)))
+    (prolog
+      (namespace_declaration
+        (identifier)
+        (string_literal
+          (char_data)))
+      (option_declaration
+        (identifier)
+        (identifier)
+        (string_literal
+          (char_data))))))

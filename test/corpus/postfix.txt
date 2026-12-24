@@ -1,0 +1,43 @@
+==================
+Filter expression with a comparison
+==================
+
+$loaves[weight gt 500]
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))
+        (predicate
+          (comparison_expr
+            (rel_path_expr
+              (abbrev_forward_step
+                (name_test
+                  (identifier))))
+            (rel_path_expr
+              (integer_literal))))))))
+
+==================
+Dynamic function call
+==================
+
+$glaze(1, "honey")
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))
+        (arg_list
+          (rel_path_expr
+            (integer_literal))
+          (rel_path_expr
+            (string_literal
+              (char_data))))))))

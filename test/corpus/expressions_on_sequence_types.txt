@@ -1,0 +1,131 @@
+==================
+Instance of
+==================
+
+42 instance of xs:integer
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (integer_literal))
+        (sequence_type
+          (atomic_or_union_type
+            (identifier)
+            (identifier)))))))
+
+==================
+Typeswitch
+==================
+
+typeswitch ( $item )
+ case element() return $item
+ case text() return $item
+ default return "other"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (typeswitch_expr
+        (rel_path_expr
+          (var_ref
+            (identifier
+              (identifier))))
+        (typeswitch_case_clause
+          (sequence_type
+            (element_test))
+          (rel_path_expr
+            (var_ref
+              (identifier
+                (identifier)))))
+        (typeswitch_case_clause
+          (sequence_type
+            (text_test))
+          (rel_path_expr
+            (var_ref
+              (identifier
+                (identifier)))))
+        (rel_path_expr
+          (string_literal
+            (char_data)))))))
+
+==================
+Cast
+==================
+
+$weight cast as xs:double
+
+---
+
+(module
+  (main_module
+    (query_body
+      (cast_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (identifier)
+        (identifier)))))
+
+==================
+Castable
+==================
+
+$weight castable as xs:double
+
+---
+
+(module
+  (main_module
+    (query_body
+      (castable_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (identifier)
+        (identifier)))))
+
+==================
+Constructor function
+==================
+
+xs:time("06:30:00")
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_call
+          (identifier)
+          (identifier)
+          (arg_list
+            (rel_path_expr
+              (string_literal
+                (char_data)))))))))
+
+==================
+Treat as
+==================
+
+$parcel treat as element(*)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (treat_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (element_test
+            (element_test_params
+              (wildcard))))))))

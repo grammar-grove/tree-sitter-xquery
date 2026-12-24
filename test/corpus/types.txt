@@ -1,0 +1,424 @@
+==================
+Empty sequence and item types
+==================
+
+(
+$v instance of empty-sequence(),
+$v instance of item(),
+$v instance of item()*
+)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type))
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (any_item)))
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (any_item)
+              (occurrence_indicator))))))))
+
+==================
+Node kind tests
+==================
+
+(
+$v instance of node(),
+$v instance of comment(),
+$v instance of namespace-node(),
+$v instance of text()
+)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (any_kind_test)))
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (comment_test)))
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (namespace_node_test)))
+          (instance_of_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (sequence_type
+              (text_test))))))))
+
+==================
+Element test with a nillable type
+==================
+
+$v instance of element(crate, wood ?)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (element_test
+            (element_test_params
+              (identifier)
+              (identifier)
+              (occurrence_indicator))))))))
+
+==================
+Schema element test
+==================
+
+$v instance of  schema-element(orchard)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (schema_element_test
+            (identifier)))))))
+
+==================
+Attribute test with a type
+==================
+
+$v instance of attribute(weight, grams)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (attribute_test
+            (identifier)
+            (identifier)))))))
+
+==================
+Schema attribute test
+==================
+
+$v instance of schema-attribute(variety)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (schema_attribute_test
+            (identifier)))))))
+
+==================
+Any function test
+==================
+
+$v instance of function(*)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (any_function_test
+            (wildcard)))))))
+
+==================
+Any function test with an annotation
+==================
+
+$v instance of %pure function(*)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (any_function_test
+            (annotation
+              (identifier))
+            (wildcard)))))))
+
+==================
+Typed function test
+==================
+
+$f instance of function(string, int) as string
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (typed_function_test
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)))
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)))
+            (type_declaration
+              (sequence_type
+                (atomic_or_union_type
+                  (identifier))))))))))
+
+==================
+Typed function test with an annotation
+==================
+
+$f instance of %pure function(string, int) as string
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (typed_function_test
+            (annotation
+              (identifier))
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)))
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)))
+            (type_declaration
+              (sequence_type
+                (atomic_or_union_type
+                  (identifier))))))))))
+
+==================
+Function test over atomic values
+==================
+
+$f instance of function(xs:anyAtomicType) as item()*
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (typed_function_test
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)
+                (identifier)))
+            (type_declaration
+              (sequence_type
+                (any_item)
+                (occurrence_indicator)))))))))
+
+==================
+Function test over integers
+==================
+
+$f instance of function(xs:integer) as item()*
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (typed_function_test
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)
+                (identifier)))
+            (type_declaration
+              (sequence_type
+                (any_item)
+                (occurrence_indicator)))))))))
+
+==================
+Any map test
+==================
+
+map { "bed" : 3 } instance of map(*)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (map_constructor
+            (map_entry
+              (rel_path_expr
+                (string_literal
+                  (char_data)))
+              (rel_path_expr
+                (integer_literal)))))
+        (sequence_type
+          (any_map_test
+            (wildcard)))))))
+
+==================
+Typed map test
+==================
+
+$m instance of map(xs:string, xs:integer)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (sequence_type
+          (typed_map_test
+            (atomic_or_union_type
+              (identifier)
+              (identifier))
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)
+                (identifier)))))))))
+
+==================
+Any array test
+==================
+
+[] instance of array(*)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (square_array_constructor))
+        (sequence_type
+          (any_array_test
+            (wildcard)))))))
+
+==================
+Typed array test with square brackets
+==================
+
+[ "leek" ] instance of array(xs:string)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (square_array_constructor
+            (rel_path_expr
+              (string_literal
+                (char_data)))))
+        (sequence_type
+          (typed_array_test
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)
+                (identifier)))))))))
+
+==================
+Typed array test with curly braces
+==================
+
+array {"leek"} instance of array(xs:string)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (instance_of_expr
+        (rel_path_expr
+          (curly_array_constructor
+            (enclosed_expr
+              (rel_path_expr
+                (string_literal
+                  (char_data))))))
+        (sequence_type
+          (typed_array_test
+            (sequence_type
+              (atomic_or_union_type
+                (identifier)
+                (identifier)))))))))

@@ -1,0 +1,397 @@
+==================
+Direct element with text
+==================
+
+<label>Plum jam, second batch</label>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (char_data)
+            (end_tag
+              (identifier))))))))
+
+==================
+Direct element with a character reference
+==================
+
+<price>&#163;3.20</price>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (char_ref)
+            (char_data)
+            (end_tag
+              (identifier))))))))
+
+==================
+Direct element with entity references
+==================
+
+<shop>Crumb &amp; Crust&apos;s  </shop>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (char_data)
+            (predefined_entity_ref)
+            (char_data)
+            (predefined_entity_ref)
+            (char_data)
+            (end_tag
+              (identifier))))))))
+
+==================
+Direct element with an enclosed expression
+==================
+
+<label>Jar of { $fruit }</label>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (char_data)
+            (enclosed_expr
+              (rel_path_expr
+                (var_ref
+                  (identifier))))
+            (end_tag
+              (identifier))))))))
+
+==================
+Direct element with a nested element
+==================
+
+<crate>
+    <tag>Russet apples</tag>
+  </crate>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (char_data)
+            (direct_constructor
+              (direct_element
+                (start_tag
+                  (identifier))
+                (char_data)
+                (end_tag
+                  (identifier))))
+            (char_data)
+            (end_tag
+              (identifier))))))))
+
+==================
+Computed element constructor
+==================
+
+element crate {
+   element { 'tag' } { 'russet' }
+}
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (comp_elem_constructor
+          (identifier)
+          (enclosed_expr
+            (rel_path_expr
+              (comp_elem_constructor
+                (rel_path_expr
+                  (string_literal
+                    (char_data)))
+                (enclosed_expr
+                  (rel_path_expr
+                    (string_literal
+                      (char_data))))))))))))
+
+==================
+Computed attribute constructor
+==================
+
+attribute rows {6 * 2}
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (comp_attr_constructor
+          (identifier)
+          (enclosed_expr
+            (multiplicative_expr
+              (rel_path_expr
+                (integer_literal))
+              (rel_path_expr
+                (integer_literal)))))))))
+
+==================
+Document constructor
+==================
+
+document {  }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (comp_doc_constructor
+          (enclosed_expr))))))
+
+==================
+Text constructor
+==================
+
+text { 'compost' }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (comp_text_constructor
+          (enclosed_expr
+            (rel_path_expr
+              (string_literal
+                (char_data)))))))))
+
+==================
+Computed comment constructor
+==================
+
+comment { }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (comp_comment_constructor
+          (enclosed_expr))))))
+
+==================
+String constructor with interpolation
+==================
+
+``[picked `{$day}` at dawn]``
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_constructor
+          (string_constructor_chars)
+          (interpolation
+            (rel_path_expr
+              (var_ref
+                (identifier))))
+          (string_constructor_chars))))))
+
+==================
+Map constructor
+==================
+
+map {
+'crop' : 'leek',
+'bed' : 'north'
+}
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (map_constructor
+          (map_entry
+            (rel_path_expr
+              (string_literal
+                (char_data)))
+            (rel_path_expr
+              (string_literal
+                (char_data))))
+          (map_entry
+            (rel_path_expr
+              (string_literal
+                (char_data)))
+            (rel_path_expr
+              (string_literal
+                (char_data)))))))))
+
+==================
+Curly array constructor
+==================
+
+array { 'hoe', 'rake' }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (curly_array_constructor
+          (enclosed_expr
+            (rel_path_expr
+              (string_literal
+                (char_data)))
+            (rel_path_expr
+              (string_literal
+                (char_data)))))))))
+
+==================
+Square array constructor
+==================
+
+[ 'hoe', 'rake' ]
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (square_array_constructor
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))))))
+
+==================
+Call on a square array
+==================
+
+[ 'hoe', 'rake' ](1)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (square_array_constructor
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))
+        (arg_list
+          (rel_path_expr
+            (integer_literal)))))))
+
+==================
+Unary lookup in a predicate
+==================
+
+$tools[?owner='Ada']
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))
+        (predicate
+          (comparison_expr
+            (rel_path_expr
+              (unary_lookup
+                (identifier)))
+            (rel_path_expr
+              (string_literal
+                (char_data)))))))))
+
+==================
+Unary lookup after the map operator
+==================
+
+$sheds ! ?owner='Ada'
+
+---
+
+(module
+  (main_module
+    (query_body
+      (bang_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (comparison_expr
+          (rel_path_expr
+            (unary_lookup
+              (identifier)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))))))
+
+==================
+Lookup applied to a square array
+==================
+
+[ 'hoe', 'rake' ]?1
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (square_array_constructor
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))
+        (postfix_lookup
+          (integer_literal))))))

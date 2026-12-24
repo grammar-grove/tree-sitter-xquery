@@ -1,0 +1,547 @@
+==================
+Integer literal
+==================
+
+4096
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (integer_literal)))))
+
+==================
+Decimal literal with a leading dot
+==================
+
+.75
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (double_literal)))))
+
+==================
+Decimal literal
+==================
+
+19.95
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (decimal_literal)))))
+
+==================
+Double literal with an exponent
+==================
+
+6.25e-3
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (double_literal)))))
+
+==================
+String in double quotes
+==================
+
+"rye flour"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data))))))
+
+==================
+String in single quotes
+==================
+
+'seed packet'
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data))))))
+
+==================
+Doubled quote inside a double-quoted string
+==================
+
+"the ""old"" shed"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data)
+          (escape_quote)
+          (char_data)
+          (escape_quote)
+          (char_data))))))
+
+==================
+Doubled apostrophe inside a single-quoted string
+==================
+
+'the baker''s bench'
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data)
+          (escape_apos)
+          (char_data))))))
+
+==================
+Predefined entity references in a string
+==================
+
+"salt &amp; pepper &lt; thyme"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data)
+          (predefined_entity_ref)
+          (char_data)
+          (predefined_entity_ref)
+          (char_data))))))
+
+==================
+Character references in a string
+==================
+
+"caf&#233; &#xB0;"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (string_literal
+          (char_data)
+          (char_ref)
+          (char_data)
+          (char_ref))))))
+
+==================
+Unprefixed variable
+==================
+
+$loaf
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))))))
+
+==================
+Prefixed variable
+==================
+
+$oven:heat
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier)
+          (identifier))))))
+
+==================
+Variable with a URI-qualified name
+==================
+
+$Q{urn:bakery}batch
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (uri_qualified_name
+            (identifier)
+            (identifier)))))))
+
+==================
+Empty parentheses
+==================
+
+()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr)))))
+
+==================
+Parenthesized single item
+==================
+
+( 7 )
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (rel_path_expr
+            (integer_literal)))))))
+
+==================
+Parenthesized comma sequence
+==================
+
+( 3, 5 )
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (rel_path_expr
+            (integer_literal))
+          (rel_path_expr
+            (integer_literal)))))))
+
+==================
+Nested sequences
+==================
+
+(2, (4, 6), (), (8))
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (rel_path_expr
+            (integer_literal))
+          (rel_path_expr
+            (parenthesized_expr
+              (rel_path_expr
+                (integer_literal))
+              (rel_path_expr
+                (integer_literal))))
+          (rel_path_expr
+            (parenthesized_expr))
+          (rel_path_expr
+            (parenthesized_expr
+              (rel_path_expr
+                (integer_literal)))))))))
+
+==================
+Context item
+==================
+
+.
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (context_item_expr)))))
+
+==================
+Static call without arguments
+==================
+
+map:size()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_call
+          (identifier
+            (identifier))
+          (identifier)
+          (arg_list))))))
+
+==================
+Static call with a hyphenated name
+==================
+
+knead-dough( $flour )
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_call
+          (identifier)
+          (arg_list
+            (rel_path_expr
+              (var_ref
+                (identifier)))))))))
+
+==================
+Static call with one argument
+==================
+
+count( $loaves )
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_call
+          (identifier
+            (identifier))
+          (arg_list
+            (rel_path_expr
+              (var_ref
+                (identifier)))))))))
+
+==================
+Named function reference
+==================
+
+local:bake#2
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (named_function_ref
+            (identifier)
+            (identifier)
+            (integer_literal)))))))
+
+==================
+Inline function without parameters
+==================
+
+function() { 'proofed' }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (inline_function_expr
+            (enclosed_expr
+              (rel_path_expr
+                (string_literal
+                  (char_data))))))))))
+
+==================
+Inline function with two parameters
+==================
+
+function ( $flour, $water ) { () }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (inline_function_expr
+            (param_list
+              (identifier)
+              (identifier))
+            (enclosed_expr
+              (rel_path_expr
+                (parenthesized_expr)))))))))
+
+==================
+Inline function with a parameter type
+==================
+
+function( $tin as empty-sequence() ) { () }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (inline_function_expr
+            (param_list
+              (identifier)
+              (type_declaration
+                (sequence_type)))
+            (enclosed_expr
+              (rel_path_expr
+                (parenthesized_expr)))))))))
+
+==================
+Inline function with a return type
+==================
+
+function( $tin as item() ) as item() { () }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (inline_function_expr
+            (param_list
+              (identifier)
+              (type_declaration
+                (sequence_type
+                  (any_item))))
+            (type_declaration
+              (sequence_type
+                (any_item)))
+            (enclosed_expr
+              (rel_path_expr
+                (parenthesized_expr)))))))))
+
+==================
+Inline function with occurrence indicators
+==================
+
+function( $trays as item()* ) as item()+ { () }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (function_item_expr
+          (inline_function_expr
+            (param_list
+              (identifier)
+              (type_declaration
+                (sequence_type
+                  (any_item)
+                  (occurrence_indicator))))
+            (type_declaration
+              (sequence_type
+                (any_item)
+                (occurrence_indicator)))
+            (enclosed_expr
+              (rel_path_expr
+                (parenthesized_expr)))))))))
+
+==================
+Inline function bound to a variable
+==================
+
+let $weigh := function( $scale as map(*) ) as map(*) {()}
+return ()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (function_item_expr
+                (inline_function_expr
+                  (param_list
+                    (identifier)
+                    (type_declaration
+                      (sequence_type
+                        (any_map_test
+                          (wildcard)))))
+                  (type_declaration
+                    (sequence_type
+                      (any_map_test
+                        (wildcard))))
+                  (enclosed_expr
+                    (rel_path_expr
+                      (parenthesized_expr))))))))
+        (return_clause
+          (rel_path_expr
+            (parenthesized_expr)))))))
+
+==================
+Inline function with an empty body
+==================
+
+let $rest := function(){}
+return ()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (flwor_expr
+        (let_clause
+          (let_binding
+            (identifier)
+            (rel_path_expr
+              (function_item_expr
+                (inline_function_expr
+                  (enclosed_expr))))))
+        (return_clause
+          (rel_path_expr
+            (parenthesized_expr)))))))

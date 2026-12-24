@@ -1,0 +1,417 @@
+==================
+Sequence with a range
+==================
+
+(100, 2 to 6)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (parenthesized_expr
+          (rel_path_expr
+            (integer_literal))
+          (range_expr
+            (rel_path_expr
+              (integer_literal))
+            (rel_path_expr
+              (integer_literal))))))))
+
+==================
+Division
+==================
+
+9 div 4
+
+---
+
+(module
+  (main_module
+    (query_body
+      (multiplicative_expr
+        (rel_path_expr
+          (integer_literal))
+        (rel_path_expr
+          (integer_literal))))))
+
+==================
+Additive and multiplicative operators
+==================
+
+8 + 2 * 5 - 7 mod 3
+
+---
+
+(module
+  (main_module
+    (query_body
+      (additive_expr
+        (rel_path_expr
+          (integer_literal))
+        (multiplicative_expr
+          (rel_path_expr
+            (integer_literal))
+          (additive_expr
+            (rel_path_expr
+              (integer_literal))
+            (multiplicative_expr
+              (rel_path_expr
+                (integer_literal))
+              (rel_path_expr
+                (integer_literal)))))))))
+
+==================
+String concatenation
+==================
+
+"sour" || "dough"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (string_concat_expr
+        (rel_path_expr
+          (string_literal
+            (char_data)))
+        (rel_path_expr
+          (string_literal
+            (char_data)))))))
+
+==================
+General comparison
+==================
+
+$count != 0
+
+---
+
+(module
+  (main_module
+    (query_body
+      (comparison_expr
+        (rel_path_expr
+          (var_ref
+            (identifier
+              (identifier))))
+        (rel_path_expr
+          (integer_literal))))))
+
+==================
+Logical and of value comparisons
+==================
+
+2 eq 2 and 3 lt 4
+
+---
+
+(module
+  (main_module
+    (query_body
+      (and_expr
+        (comparison_expr
+          (rel_path_expr
+            (integer_literal))
+          (rel_path_expr
+            (integer_literal)))
+        (comparison_expr
+          (rel_path_expr
+            (integer_literal))
+          (rel_path_expr
+            (integer_literal)))))))
+
+==================
+Logical or
+==================
+
+$warm or $humid
+
+---
+
+(module
+  (main_module
+    (query_body
+      (or_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (var_ref
+            (identifier)))))))
+
+==================
+Unordered expression
+==================
+
+unordered { }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (unordered_expr
+          (enclosed_expr))))))
+
+==================
+Ordered expression
+==================
+
+ordered { }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (ordered_expr
+          (enclosed_expr))))))
+
+==================
+Conditional
+==================
+
+if ( $risen )
+  then 'bake'
+  else 'wait'
+
+---
+
+(module
+  (main_module
+    (query_body
+      (if_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (string_literal
+            (char_data)))
+        (rel_path_expr
+          (string_literal
+            (char_data)))))))
+
+==================
+Chained conditionals in a main module
+==================
+
+if ( $temp gt 230 ) then 'too hot'
+else if ( $temp lt 180 ) then 'too cold'
+else 'ready'
+
+---
+
+(module
+  (main_module
+    (query_body
+      (if_expr
+        (comparison_expr
+          (rel_path_expr
+            (var_ref
+              (identifier)))
+          (rel_path_expr
+            (integer_literal)))
+        (rel_path_expr
+          (string_literal
+            (char_data)))
+        (if_expr
+          (comparison_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))
+            (rel_path_expr
+              (integer_literal)))
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))))))
+
+==================
+Switch with several cases
+==================
+
+switch ( $grain )
+   case "rye" return "dark"
+   case "spelt" return "nutty"
+   default return "plain"
+
+---
+
+(module
+  (main_module
+    (query_body
+      (switch_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (switch_clause
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))
+        (switch_clause
+          (rel_path_expr
+            (string_literal
+              (char_data)))
+          (rel_path_expr
+            (string_literal
+              (char_data))))
+        (rel_path_expr
+          (string_literal
+            (char_data)))))))
+
+==================
+Existential quantifier
+==================
+
+some $jar in $shelf satisfies $jar
+
+---
+
+(module
+  (main_module
+    (query_body
+      (quantified_expr
+        (variable
+          (identifier))
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (var_ref
+            (identifier)))))))
+
+==================
+Universal quantifier
+==================
+
+every $lid in $lids satisfies $lid
+
+---
+
+(module
+  (main_module
+    (query_body
+      (quantified_expr
+        (variable
+          (identifier))
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (var_ref
+            (identifier)))))))
+
+==================
+Try with a catch-all clause
+==================
+
+try {
+}
+catch * {
+}
+
+---
+
+(module
+  (main_module
+    (query_body
+      (try_catch_expr
+        (try_clause
+          (enclosed_expr))
+        (catch_clause
+          (catch_error_list
+            (name_test
+              (wildcard)))
+          (enclosed_expr))))))
+
+==================
+Simple map operator
+==================
+
+$basket ! ( $fruit )
+
+---
+
+(module
+  (main_module
+    (query_body
+      (bang_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (parenthesized_expr
+            (rel_path_expr
+              (var_ref
+                (identifier)))))))))
+
+==================
+Arrow operator
+==================
+
+$label => lower-case()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (arrow_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (arrow_function
+          (identifier)
+          (arg_list))))))
+
+==================
+Union
+==================
+
+$dry union $wet
+
+---
+
+(module
+  (main_module
+    (query_body
+      (union_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (rel_path_expr
+          (var_ref
+            (identifier)))))))
+
+==================
+Intersect and except
+==================
+
+$dry intersect $wet except $stale
+
+---
+
+(module
+  (main_module
+    (query_body
+      (intersect_except_expr
+        (rel_path_expr
+          (var_ref
+            (identifier)))
+        (intersect_except_expr
+          (rel_path_expr
+            (var_ref
+              (identifier)))
+          (rel_path_expr
+            (var_ref
+              (identifier))))))))

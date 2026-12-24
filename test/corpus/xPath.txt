@@ -1,0 +1,246 @@
+==================
+Lone slash
+==================
+
+/
+
+---
+
+(module
+  (main_module
+    (query_body
+      (absolute_path_expr))))
+
+==================
+Double slash before a step
+==================
+
+//child::shelf
+
+---
+
+(module
+  (main_module
+    (query_body
+      (absolute_path_expr
+        (rel_path_expr
+          (forward_axis
+            (name_test
+              (identifier))))))))
+
+==================
+Relative path with an axis
+==================
+
+child::shelf
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (name_test
+            (identifier)))))))
+
+==================
+Wildcard step
+==================
+
+$pantry/*
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))
+        (abbrev_forward_step
+          (name_test
+            (wildcard)))))))
+
+==================
+Text kind test step
+==================
+
+$pantry/text()
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (var_ref
+          (identifier))
+        (abbrev_forward_step
+          (text_test))))))
+
+==================
+Two axis steps
+==================
+
+child::shelf/child::jar
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (name_test
+            (identifier)))
+        (forward_axis
+          (name_test
+            (identifier)))))))
+
+==================
+Element test with wildcard name and type
+==================
+
+child::element(*, kit:utensil)
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (element_test
+            (element_test_params
+              (wildcard)
+              (identifier)
+              (identifier))))))))
+
+==================
+Numeric predicate in a step
+==================
+
+child::drawer[3]
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (name_test
+            (identifier)))
+        (predicate
+          (rel_path_expr
+            (integer_literal)))))))
+
+==================
+Child axis
+==================
+
+child::spoon
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (name_test
+            (identifier)))))))
+
+==================
+Predicate calling a function
+==================
+
+child::spoon[fn:last() = 2]
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (forward_axis
+          (name_test
+            (identifier)))
+        (predicate
+          (comparison_expr
+            (rel_path_expr
+              (function_call
+                (identifier)
+                (identifier)
+                (arg_list)))
+            (rel_path_expr
+              (integer_literal))))))))
+
+==================
+Abbreviated steps
+==================
+
+drawer/spoon
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (abbrev_forward_step
+          (name_test
+            (identifier)))
+        (abbrev_forward_step
+          (name_test
+            (identifier)))))))
+
+==================
+Abbreviated attribute step
+==================
+
+drawer/@label
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (abbrev_forward_step
+          (name_test
+            (identifier)))
+        (abbrev_forward_step
+          (name_test
+            (identifier)))))))
+
+==================
+Attribute wildcard
+==================
+
+@*
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (abbrev_forward_step
+          (name_test
+            (wildcard)))))))
+
+==================
+Parent step
+==================
+
+..
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (abbrev_reverse_step)))))

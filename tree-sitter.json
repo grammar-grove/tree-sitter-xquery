@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "xquery",
+      "camelcase": "XQuery",
+      "scope": "source.xquery",
+      "path": ".",
+      "file-types": ["xq", "xql", "xqm", "xqy", "xquery"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "xquery"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.5",
+    "license": "MIT",
+    "description": "XQuery grammar for tree-sitter",
+    "links": { "repository": "https://github.com/grammar-grove/tree-sitter-xquery" }
+  }
+}
