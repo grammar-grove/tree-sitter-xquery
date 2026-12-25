@@ -1,0 +1,127 @@
+=================
+Comments, including empty ones and ones holding parentheses and colons
+=================
+(:~ Documentation (1.0) : see (: nested :) below ::)
+(::)
+1
+
+---
+
+(module
+  (comment
+    (comment))
+  (comment)
+  (main_module
+    (query_body
+      (rel_path_expr
+        (integer_literal)))))
+
+=================
+Processing instructions, CDATA sections and dashes in XML comments
+=================
+<a><?pi data?><![CDATA[x ]] <y>]]><!-- a - b --></a>
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (direct_constructor
+          (direct_element
+            (start_tag
+              (identifier))
+            (direct_constructor
+              (direct_pi))
+            (cdata_section)
+            (direct_constructor
+              (direct_comment))
+            (end_tag
+              (identifier))))))))
+
+=================
+Validate and extension expressions
+=================
+validate strict { $x }, (# ex:opt on #) { 1 }
+
+---
+
+(module
+  (main_module
+    (query_body
+      (rel_path_expr
+        (validate_expr
+          (enclosed_expr
+            (rel_path_expr
+              (var_ref
+                (identifier))))))
+      (rel_path_expr
+        (extension_expr
+          (pragma)
+          (enclosed_expr
+            (rel_path_expr
+              (integer_literal))))))))
+
+=================
+Several catch clauses, a zero-argument function type and a predicate with a sequence
+=================
+declare function local:f($g as function() as item()*) { try { $g() } catch err:A { 1 } catch * { $g[1, 2] } };
+local:f(basex-lsp.version#0)
+
+---
+
+(module
+  (main_module
+    (prolog
+      (function_declaration
+        (identifier)
+        (identifier)
+        (param_list
+          (identifier)
+          (type_declaration
+            (sequence_type
+              (typed_function_test
+                (type_declaration
+                  (sequence_type
+                    (any_item)
+                    (occurrence_indicator)))))))
+        (enclosed_expr
+          (try_catch_expr
+            (try_clause
+              (enclosed_expr
+                (rel_path_expr
+                  (var_ref
+                    (identifier))
+                  (arg_list))))
+            (catch_clause
+              (catch_error_list
+                (name_test
+                  (identifier)
+                  (identifier)))
+              (enclosed_expr
+                (rel_path_expr
+                  (integer_literal))))
+            (catch_clause
+              (catch_error_list
+                (name_test
+                  (wildcard)))
+              (enclosed_expr
+                (rel_path_expr
+                  (var_ref
+                    (identifier))
+                  (predicate
+                    (rel_path_expr
+                      (integer_literal))
+                    (rel_path_expr
+                      (integer_literal))))))))))
+    (query_body
+      (rel_path_expr
+        (function_call
+          (identifier)
+          (identifier)
+          (arg_list
+            (rel_path_expr
+              (function_item_expr
+                (named_function_ref
+                  (identifier)
+                  (integer_literal))))))))))

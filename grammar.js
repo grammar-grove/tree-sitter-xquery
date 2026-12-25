@@ -465,7 +465,7 @@ module.exports = grammar({
           field("if_alternative", $._expr_single),
         ),
       ), // 77
-    try_catch_expr: ($) => prec(2, seq($.try_clause, $.catch_clause)), // 78
+    try_catch_expr: ($) => prec.right(2, seq($.try_clause, repeat1($.catch_clause))), // 78
     try_clause: ($) => seq("try", $.enclosed_expr), // 79
     catch_clause: ($) => seq("catch", $.catch_error_list, $.enclosed_expr), // 81
     catch_error_list: ($) => seq($.name_test, repeat(seq("|", $.name_test))), // 82
@@ -541,7 +541,7 @@ module.exports = grammar({
           prec.left(20, $.postfix_lookup),
         ),
       ),
-    predicate: ($) => prec.left(20, seq("[", $._expr_single, "]")), // 124
+    predicate: ($) => prec.left(20, seq("[", $._expr, "]")), // 124
     postfix_lookup: ($) =>
       prec.left(
         20,
@@ -584,7 +584,13 @@ module.exports = grammar({
         $._func_constructors,
         field("constructor", $.string_constructor), // 177
         $.unary_lookup, // 181
+        $.validate_expr, // 102
+        $.extension_expr, // 104
       ),
+    validate_expr: ($) =>
+      seq("validate", optional(choice("lax", "strict", seq("type", field("type", $._EQName)))), $.enclosed_expr),
+    extension_expr: ($) => seq(repeat1($.pragma), $.enclosed_expr),
+    pragma: (_$) => token(seq("(#", /([^#]|#+[^#)])*/, /#+\)/)), // 105
     _node_constructor: ($) => choice($.direct_constructor, $._computed_constructor), // 140
     _func_constructors: ($) =>
       field(
@@ -600,25 +606,28 @@ module.exports = grammar({
           // 174
         ),
       ),
-    direct_constructor: ($) => choice($.direct_element, $.direct_comment), // 141
-    direct_comment: (_$) => seq("<!--", repeat(/[^->]|[^-]>|[^-]->/), "-->"), // 149
+    direct_constructor: ($) => choice($.direct_element, $.direct_comment, $.direct_pi), // 141
+    direct_comment: (_$) => seq("<!--", repeat(token(prec(1, /[^-]|-[^-]/))), "-->"), // 149
+    direct_pi: (_$) => token(seq("<?", /([^?]|\?+[^?>])*/, /\?+>/)), // 151
+    cdata_section: (_$) => token(seq("<![CDATA[", /([^\]]|\][^\]]|\]\]+[^\]>])*/, /\]*\]\]>/)), // 153
     // 1 '[^->] any symbol except reserved
     //'2 [^-]> allow > when not a comment end
     // 3 [^-]->  allow - when not a comment comment end
     // 4 -[^>]   allow - when not follows by > ~keep
     // TODO
     direct_element: ($) => choice(seq($.start_tag, repeat($._direct_element_content), $.end_tag), $.empty_tag),
-    _direct_element_content: ($) => choice($.direct_constructor, $._common_content, $._element_content_char),
-    _element_content_char: ($) => field("content", alias(/[^{}<&]+/, $.char_data)),
+    _direct_element_content: ($) =>
+      choice($.direct_constructor, $.cdata_section, $._common_content, $._element_content_char),
+    _element_content_char: ($) => field("content", alias(token(prec(1, /[^{}<&]+/)), $.char_data)),
     start_tag: ($) => seq("<", $._allowed_qnames, repeat($.direct_attribute), ">"),
     end_tag: ($) => seq("</", $._allowed_qnames, ">"),
     empty_tag: ($) => seq("<", $._allowed_qnames, repeat($.direct_attribute), "/>"),
     direct_attribute: ($) => seq($._allowed_qnames, "=", $.attribute_value),
     attribute_value: ($) => choice($._attr_quote_value, $._attr_apos_value),
     _attr_quote_value: ($) =>
-      seq('"', repeat(choice($._common_content, $.escape_quote, alias(/[^"{}<&]+/, $.char_data))), '"'),
+      seq('"', repeat(choice($._common_content, $.escape_quote, alias(token(prec(1, /[^"{}<&]+/)), $.char_data))), '"'),
     _attr_apos_value: ($) =>
-      seq("'", repeat(choice($._common_content, $.escape_apos, alias(/[^'{}<&]+/, $.char_data))), "'"),
+      seq("'", repeat(choice($._common_content, $.escape_apos, alias(token(prec(1, /[^'{}<&]+/)), $.char_data))), "'"),
     _common_content: ($) =>
       field("content", choice($.predefined_entity_ref, $.char_ref, $.escape_enclosed, $.enclosed_expr)),
     escape_enclosed: (_$) => field("content", choice("{{", "}}")),
@@ -750,8 +759,7 @@ module.exports = grammar({
         repeat($.annotation),
         "function",
         "(",
-        $.sequence_type,
-        repeat(seq(",", $.sequence_type)),
+        optional(seq($.sequence_type, repeat(seq(",", $.sequence_type)))),
         ")",
         $.type_declaration,
       ),
@@ -775,7 +783,7 @@ module.exports = grammar({
         repeat(seq($.interpolation, optional($.string_constructor_chars))),
         "]``",
       ), // 177
-    string_constructor_chars: (_$) => repeat1(/[^`{\]]|[\]][^`]|[\]]`[^`]|[^`][{]|[{][`{\]]|`[^{]/),
+    string_constructor_chars: (_$) => repeat1(token(prec(1, /[^`{\]]|[\]][^`]|[\]]`[^`]|[^`][{]|[{][`{\]]|`[^{]/))),
     // 1  [^`{\]] // any symbol except reserved
     // 2 [\]][^`] allow closing ] which is not a constructor end
     // 3 [\]]`[^`] allow closing seq ]` without second ` which is not a
@@ -787,10 +795,10 @@ module.exports = grammar({
     string_literal: ($) => choice($._string_quote, $._string_apos),
     _string_quote: ($) => seq('"', repeat($._string_quote_content), '"'),
     _string_quote_content: ($) =>
-      choice($.predefined_entity_ref, $.char_ref, $.escape_quote, alias(/[^"&]+/, $.char_data)),
+      choice($.predefined_entity_ref, $.char_ref, $.escape_quote, alias(token(prec(1, /[^"&]+/)), $.char_data)),
     _string_apos: ($) => seq("'", repeat($._string_apos_content), "'"),
     _string_apos_content: ($) =>
-      choice($.predefined_entity_ref, $.char_ref, $.escape_apos, alias(/[^'&]+/, $.char_data)),
+      choice($.predefined_entity_ref, $.char_ref, $.escape_apos, alias(token(prec(1, /[^'&]+/)), $.char_data)),
     predefined_entity_ref: (_$) => /&(lt|gt|amp|quot|apos);/,
     escape_quote: (_$) => '""',
     escape_apos: (_$) => "''",
@@ -815,12 +823,8 @@ module.exports = grammar({
     char_data: (_$) => /[^\p{C}]/,
     // ^\p{C}  no invisible control characters and unused code points
 
-    identifier: (_$) => /[_\p{XID_Start}][-_\p{XID_Continue}]*/,
-    comment: ($) =>
-      seq("(:", repeat1(choice($.comment, prec.right(/[^:()]|[^:][)]|[(][^:]|[:][^)]/))), token.immediate(":)")),
-    //'[^:()]', // any symbol except reserved
-    //'[^:][)]', // allow closing peren which is not a comment end
-    // '[(][^:]', // allow opening peren which is not a comment start
-    // '[:][^)]', // allow ':' which is not a comment end
+    identifier: (_$) => /[_\p{XID_Start}][-_.\p{XID_Continue}]*/,
+    // XQuery comments nest
+    comment: ($) => seq("(:", repeat(choice($.comment, /[^(:]+/, "(", ":")), ":)"),
   },
 });

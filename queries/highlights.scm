@@ -217,3 +217,7 @@ prefixed: (identifier) @namespace.QName.prefixed
 "," @punctuation.delimiter
 (comment) @comment
 (ERROR) @error
+
+(pragma) @keyword.directive
+(direct_pi) @keyword.directive
+(cdata_section) @string

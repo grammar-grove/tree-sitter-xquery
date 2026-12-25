@@ -248,6 +248,10 @@
         "named": true
       },
       {
+        "type": "extension_expr",
+        "named": true
+      },
+      {
         "type": "function_call",
         "named": true
       },
@@ -285,6 +289,10 @@
       },
       {
         "type": "unordered_expr",
+        "named": true
+      },
+      {
+        "type": "validate_expr",
         "named": true
       },
       {
@@ -3776,6 +3784,10 @@
         {
           "type": "direct_element",
           "named": true
+        },
+        {
+          "type": "direct_pi",
+          "named": true
         }
       ]
     }
@@ -3801,6 +3813,10 @@
       "types": [
         {
           "type": "_common_content",
+          "named": true
+        },
+        {
+          "type": "cdata_section",
           "named": true
         },
         {
@@ -4177,6 +4193,25 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "extension_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "enclosed_expr",
+          "named": true
+        },
+        {
+          "type": "pragma",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -11368,6 +11403,70 @@
     }
   },
   {
+    "type": "validate_expr",
+    "named": true,
+    "fields": {
+      "local": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "ncname": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "prefixed": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "uri_qualified_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "enclosed_expr",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "var_ref",
     "named": true,
     "fields": {
@@ -12492,6 +12591,10 @@
     "named": false
   },
   {
+    "type": "cdata_section",
+    "named": true
+  },
+  {
     "type": "char_data",
     "named": true
   },
@@ -12566,6 +12669,10 @@
   {
     "type": "digit",
     "named": false
+  },
+  {
+    "type": "direct_pi",
+    "named": true
   },
   {
     "type": "div",
@@ -12716,6 +12823,10 @@
     "named": false
   },
   {
+    "type": "lax",
+    "named": false
+  },
+  {
     "type": "le",
     "named": false
   },
@@ -12820,6 +12931,10 @@
     "named": false
   },
   {
+    "type": "pragma",
+    "named": true
+  },
+  {
     "type": "preceding",
     "named": false
   },
@@ -12884,6 +12999,10 @@
     "named": false
   },
   {
+    "type": "strict",
+    "named": false
+  },
+  {
     "type": "strip",
     "named": false
   },
@@ -12916,6 +13035,10 @@
     "named": false
   },
   {
+    "type": "type",
+    "named": false
+  },
+  {
     "type": "typeswitch",
     "named": false
   },
@@ -12925,6 +13048,10 @@
   },
   {
     "type": "unordered",
+    "named": false
+  },
+  {
+    "type": "validate",
     "named": false
   },
   {
