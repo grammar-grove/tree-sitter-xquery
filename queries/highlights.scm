@@ -159,7 +159,8 @@ computed_constructor: (_ .
 ; 3.20 Arrow operator (=>)
 (arrow_expr  "=>"   @operator.arrow )
 (arrow_function) @function
-; 3.21 Validate Expressions TODO?
+; 3.21 Validate Expressions
+(validate_expr ["validate" "lax" "strict" "type"] @keyword.validate_expr)
 ; 3.22 Extension Expressions TODO?
 ;4 Modules and Prologs
 ;4.1 Version Declaration
